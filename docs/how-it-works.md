@@ -47,7 +47,7 @@ A ball hits if any part of it touches the wicket. In line means that its middle 
 - **It needs the ball after the bounce,** in at least 2 pictures. A bowler who runs in front of the phone hides it. So do full balls at the feet with only 30 pictures a second.
 - **The ground must be flat,** and the ball may bounce only once before the batter. A stone that it hits is only noticed if the ball was seen after it.
 - **The phone must not move** after you marked the wickets. The program notices it, but you have to mark them again.
-- **A slow phone leaves out pictures.** On a laptop, looking at one picture of 1280 × 720 takes about 5 ms and a decision less than half a second. On phones it was not measured. A film from the phone's own camera is always looked at completely, only slower.
+- **A slow phone leaves out pictures.** On a laptop, looking at one picture of 1280 × 720 takes about 5 ms and a decision less than half a second. On phones it was not measured. If a film is played and pictures were left out, the program plays it again, as slowly as it needs. With a processor made 15 times slower it still found the right answer in the sample film, after 17 seconds.
 
 ## Tips
 
