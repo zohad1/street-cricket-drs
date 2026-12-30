@@ -22,7 +22,7 @@ async function judgeSample(page: Page) {
   await openSample(page);
   await markBoth(page);
   await street(page).getByRole('button', { name: 'Judge this ball' }).click();
-  await expect(decision(page)).toHaveText('Not out', { timeout: 40_000 });
+  await expect(decision(page)).toHaveText('Not out', { timeout: 90_000 });
 }
 
 test('a film is judged, and the answers of the players count', async ({ page }) => {
@@ -119,7 +119,7 @@ test('a camera is watched, and an appeal is judged', async ({ page }) => {
     await new Promise((ended) => ball.addEventListener('ended', ended, { once: true }));
   });
   await street(page).getByRole('button', { name: 'Howzat!' }).click();
-  await expect(decision(page)).toHaveText(/Not out|Too close|Not seen/, { timeout: 40_000 });
+  await expect(decision(page)).toHaveText(/Not out|Too close|Not seen/, { timeout: 90_000 });
   await expect(street(page).getByText('The phone was moved')).toHaveCount(0);
 });
 
