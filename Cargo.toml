@@ -1,0 +1,27 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/zohad1/street-cricket-drs"
+
+[workspace.dependencies]
+drs = { path = "crates/drs" }
+street = { path = "crates/street" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+[profile.web]
+inherits = "release"
+panic = "abort"
+strip = true

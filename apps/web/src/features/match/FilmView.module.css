@@ -1,0 +1,27 @@
+.film {
+  display: grid;
+  gap: 1rem;
+}
+.film video {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  border-radius: 8px;
+  background: var(--tar);
+}
+.under {
+  display: grid;
+  gap: 0.75rem;
+}
+.under select {
+  min-height: 2.75rem;
+  padding: 0.375rem 0.5rem;
+  border: 1.5px solid #7d8a80;
+  border-radius: 6px;
+  background: var(--chalk);
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

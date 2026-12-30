@@ -1,0 +1,17 @@
+[package]
+name = "street"
+description = "A made-up street, in which every ball is known exactly."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+drs.workspace = true
+serde.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
