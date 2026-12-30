@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/zohad1/street-cricket-drs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zohad1/street-cricket-drs/actions/workflows/ci.yml)
 
+**Try it: [street-cricket-drs.vercel.app](https://street-cricket-drs.vercel.app)**
+
 **Out or not out? Ask the phone behind the bowler.** One phone films the ball, works out where it would have gone after the pad, and says out, not out, or "too close". For streets, roofs and school yards, where nobody has eight cameras.
 
 ![The website: the way of the ball in the film, and the decision below it](docs/images/game.webp)
