@@ -1,0 +1,66 @@
+.street {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--tar);
+  touch-action: none;
+  user-select: none;
+}
+.street > canvas:first-child {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.street svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.street polygon {
+  fill: rgb(255 227 77 / 0.16);
+  stroke: var(--ball);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.pitch line {
+  stroke: var(--chalk);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 5;
+  vector-effect: non-scaling-stroke;
+}
+.grip {
+  position: absolute;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -1.375rem 0 0 -1.375rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  touch-action: none;
+  cursor: grab;
+}
+/* The grips point away from the wicket, so that small wickets can be held, too. */
+.grip[data-corner="0"] {
+  transform: translate(-45%, 45%);
+}
+.grip[data-corner="1"] {
+  transform: translate(45%, 45%);
+}
+.grip[data-corner="2"] {
+  transform: translate(-45%, -45%);
+}
+.grip[data-corner="3"] {
+  transform: translate(45%, -45%);
+}
+.grip::after {
+  content: "";
+  position: absolute;
+  inset: 0.75rem;
+  border: 2px solid var(--tar);
+  border-radius: 50%;
+  background: var(--ball);
+}
+.grip:active {
+  cursor: grabbing;
+}

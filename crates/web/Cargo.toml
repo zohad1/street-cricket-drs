@@ -1,0 +1,19 @@
+[package]
+name = "web"
+description = "The engine for a web page."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+drs.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+street.workspace = true
+
+[lints]
+workspace = true

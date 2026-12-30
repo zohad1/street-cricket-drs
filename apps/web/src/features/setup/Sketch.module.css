@@ -1,0 +1,29 @@
+.sketch {
+  display: block;
+  width: 100%;
+  font: 600 15px var(--text);
+  text-anchor: middle;
+}
+.sketch text {
+  fill: var(--ink);
+}
+.sight {
+  fill: var(--ball);
+  opacity: 0.45;
+}
+.pitch {
+  fill: #a9aca6;
+}
+.wicket rect {
+  fill: var(--out);
+}
+.phone {
+  fill: var(--tar);
+}
+.person {
+  fill: var(--paint);
+}
+.measure {
+  stroke: var(--ink);
+  stroke-width: 2;
+}

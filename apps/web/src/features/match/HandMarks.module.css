@@ -1,0 +1,35 @@
+.marks {
+  display: grid;
+  gap: 0.75rem;
+}
+.marks canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: var(--tar);
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.steps {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+.steps input {
+  flex: 1;
+  min-width: 0;
+  height: 2.75rem;
+  accent-color: var(--paint);
+}
+.met {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.met input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--paint);
+}

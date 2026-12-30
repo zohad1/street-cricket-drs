@@ -1,0 +1,49 @@
+.live {
+  display: grid;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--tar);
+  color: var(--chalk);
+}
+.live video {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  min-height: 3rem;
+  font-variant-numeric: tabular-nums;
+}
+.bar strong {
+  color: var(--close);
+}
+.mark {
+  min-height: 2.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--chalk);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.appeal {
+  min-height: 7rem;
+  border: 0;
+  background: var(--out);
+  color: var(--chalk);
+  font: 900 clamp(3rem, 2rem + 5vw, 5rem) / 1 var(--board);
+  text-transform: uppercase;
+}
+.appeal:hover:not(:disabled) {
+  background: #a81821;
+}
+.appeal:focus-visible {
+  outline-offset: -8px;
+}
