@@ -1,0 +1,71 @@
+.game {
+  display: grid;
+  gap: 1rem;
+}
+.wait {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: var(--tar);
+  color: var(--chalk);
+  text-align: center;
+}
+.screen {
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--tar);
+}
+.live {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+.call {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  color: var(--chalk);
+}
+.call h2 {
+  grid-column: 1 / -1;
+  font-size: 1.625rem;
+}
+.call button {
+  min-height: 4rem;
+  border: 0;
+  border-radius: 6px;
+  font: 900 1.875rem / 1 var(--board);
+  text-transform: uppercase;
+}
+.call button[data-call="out"] {
+  background: var(--out);
+  color: var(--chalk);
+}
+.call button[data-call="not"] {
+  background: var(--in-bright);
+  color: var(--tar);
+}
+.after {
+  display: grid;
+  gap: 1rem;
+}
+.truth {
+  display: grid;
+  gap: 0.5rem;
+}
+.score {
+  font-variant-numeric: tabular-nums;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+.known {
+  font-size: 1.625rem;
+}
