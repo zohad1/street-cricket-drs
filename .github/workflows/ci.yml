@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+        if: hashFiles('apps/web/package.json') != ''
+      # There is nothing to compile before the first crate is there.
+      - run: |
+          cargo fmt --check
+          cargo clippy --all-targets
+          cargo test --release
+        if: hashFiles('crates/*/Cargo.toml') != ''
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        if: hashFiles('apps/web/package.json') != ''
+      - run: npm run test:e2e
+        if: hashFiles('apps/web/tests/e2e/*.spec.ts') != ''
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-results
+          path: apps/web/test-results

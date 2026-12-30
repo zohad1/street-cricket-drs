@@ -1,0 +1,30 @@
+{
+  "name": "street-cricket-drs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Leg before wicket with one phone behind the bowler: finds the ball in the film, says where it would have gone, and how sure that is.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "build:engine": "cargo build -p web --profile web --target wasm32-unknown-unknown && node apps/web/copy-engine.ts",
+    "lint": "biome check .",
+    "format": "biome check --write . && cargo fmt",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "cargo test --release",
+    "test:e2e": "npm run test:e2e -w apps/web",
+    "measure": "cargo run --release -p street --example measure --"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
