@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { Said } from '../../lib/types.ts';
 import { Board } from '../replay/Board.tsx';
 import { Replay } from '../replay/Replay.tsx';
@@ -21,15 +21,19 @@ interface Props {
 
 export function Result({ appeal, match, onChange, onNext }: Props) {
   const [marking, setMarking] = useState(false);
+  const last = useRef(appeal.said);
   const { frames, judged, said, moved } = appeal;
   const { view, engine, judge } = match;
   if (!view) return null;
 
   const answer = async (name: keyof Said, yes: boolean) => {
     const next = { ...said, [name]: yes };
-    if (!judged) return onChange({ ...appeal, said: next });
+    last.current = next;
+    // The tick is there at once. The decision follows, on a slow phone a little later.
+    onChange({ ...appeal, said: next });
+    if (!judged) return;
     const verdict = await engine().ask('decide', { report: judged.report, said: next });
-    onChange({ ...appeal, said: next, judged: { ...judged, verdict } });
+    if (last.current === next) onChange({ ...appeal, said: next, judged: { ...judged, verdict } });
   };
 
   if (marking) {
