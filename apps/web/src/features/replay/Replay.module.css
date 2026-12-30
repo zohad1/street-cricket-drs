@@ -1,0 +1,36 @@
+.replay {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--tar);
+}
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+.controls {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+}
+.controls button {
+  min-width: 4.5rem;
+  min-height: 2.75rem;
+  border: 1.5px solid var(--tar-line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--chalk);
+  font-weight: 600;
+}
+.controls button:hover {
+  background: var(--tar-soft);
+}
+.controls input {
+  flex: 1;
+  min-width: 0;
+  height: 2.75rem;
+  accent-color: var(--ball);
+}

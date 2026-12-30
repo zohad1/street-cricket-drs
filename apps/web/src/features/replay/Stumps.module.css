@@ -1,0 +1,39 @@
+.stumps {
+  margin: 0;
+  color: var(--chalk);
+}
+.stumps svg {
+  display: block;
+  width: 100%;
+  max-height: 20rem;
+}
+.stumps figcaption {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.stumps strong {
+  font: 800 1.375rem / 1 var(--board);
+}
+.ground {
+  stroke: var(--tar-line);
+  stroke-width: 0.012;
+}
+.wood {
+  fill: #d8b06a;
+}
+.stumps svg > rect:not([class]) {
+  fill: var(--chalk);
+}
+.hit {
+  fill: var(--out-bright);
+  opacity: 0.75;
+}
+.miss {
+  fill: var(--in-bright);
+  opacity: 0.75;
+}
+.ball {
+  fill: var(--ball);
+  stroke: var(--tar);
+  stroke-width: 0.006;
+}
