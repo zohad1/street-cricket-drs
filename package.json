@@ -1,6 +1,6 @@
 {
   "name": "street-cricket-drs",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Leg before wicket with one phone behind the bowler: finds the ball in the film, says where it would have gone, and how sure that is.",
   "license": "MIT",
