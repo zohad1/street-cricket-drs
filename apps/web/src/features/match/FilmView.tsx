@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { View } from '../../lib/view.ts';
 import { SAID } from '../setup/place.ts';
 import styles from './FilmView.module.css';
 import { Ring } from './Ring.ts';
@@ -9,6 +10,15 @@ import { eachPicture, pictureOf, seconds } from './video.ts';
 const BEFORE = 1;
 const AFTER = 1.9;
 const SLOW = [1, 2, 4, 8];
+/** Slower than it was filmed, so that no picture is left out. */
+const SPEED = 0.5;
+const SLOWEST = 0.07;
+
+/** Seconds of the film. */
+interface Part {
+  from: number;
+  to: number;
+}
 
 interface Props {
   match: Match;
@@ -39,21 +49,17 @@ export function FilmView({ match, film, start, onAppeal, onMark }: Props) {
     if (video.current) video.current.currentTime = start;
   };
 
-  const look = async () => {
-    const element = video.current;
-    if (!element || !view) return;
-    const middle = element.currentTime;
-    const from = Math.max(0, middle - BEFORE * slow);
-    const to = Math.min(element.duration, middle + AFTER * slow);
+  /** Plays a part of the film once, and gives each picture to the engine. */
+  const lookAt = async (element: HTMLVideoElement, view: View, part: Part, speed: number) => {
+    const { from, to } = part;
     const ring = new Ring();
     const moved: number[] = [];
     setDone(0);
-    element.pause();
     await watch();
+    const there = new Promise((ready) => element.addEventListener('seeked', ready, { once: true }));
     element.currentTime = from;
-    await new Promise((ready) => element.addEventListener('seeked', ready, { once: true }));
-    // Slower than it was filmed, so that no picture is left out.
-    element.playbackRate = 0.5;
+    await there;
+    element.playbackRate = speed;
     const pictures = eachPicture(element, async (time) => {
       if (time > to || stopped.current) return;
       try {
@@ -78,6 +84,26 @@ export function FilmView({ match, film, start, onAppeal, onMark }: Props) {
     element.pause();
     pictures.stop();
     while (engine().behind > 0) await seconds(0.01);
+    return { ring, moved };
+  };
+
+  const look = async () => {
+    const element = video.current;
+    if (!element || !view) return;
+    const middle = element.currentTime;
+    const part = {
+      from: Math.max(0, middle - BEFORE * slow),
+      to: Math.min(element.duration, middle + AFTER * slow),
+    };
+    element.pause();
+    let speed = SPEED;
+    let { ring, moved } = await lookAt(element, view, part, speed);
+    // A slow phone leaves out pictures all the same. Then it looks again, as slowly as it needs.
+    while (ring.missing() > 0.04 && speed > SLOWEST && !stopped.current) {
+      speed = Math.max(SLOWEST, speed * (1 - ring.missing()) * 0.6);
+      ring.clear();
+      ({ ring, moved } = await lookAt(element, view, part, speed));
+    }
     element.playbackRate = 1;
     element.currentTime = middle;
     if (stopped.current) return ring.clear();

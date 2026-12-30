@@ -19,6 +19,17 @@ export class Ring {
     this.#drop(time - KEEP);
   }
 
+  /** Which part of the pictures a slow phone left out, 0 to 1. */
+  missing(): number {
+    const times = this.#moments.map(({ time }) => time).sort((a, b) => a - b);
+    const gaps = times.slice(1).map((time, i) => time - (times[i] as number));
+    // Most films have pictures at even distances, so a short gap is the true one.
+    const usual = [...gaps].sort((a, b) => a - b)[Math.floor(gaps.length * 0.1)];
+    if (!usual) return 1;
+    const lost = gaps.reduce((sum, gap) => sum + Math.max(0, Math.round(gap / usual) - 1), 0);
+    return lost / (lost + times.length);
+  }
+
   /** Everything that is there. It belongs to the one who asks, and the ring begins again. */
   take(): { frames: Frame[]; moments: Moment[] } {
     const all = { frames: this.#frames, moments: this.#moments };
